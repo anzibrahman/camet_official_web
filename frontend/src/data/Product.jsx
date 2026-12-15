@@ -255,6 +255,23 @@ export const products = [
     ],
   },
   {
+    category: 'Odoo',
+    slug: 'odoo',
+    path: '/products/odoo',
+    label: 'Odoo',
+    desc: 'Connected apps for sales, accounting, inventory, and operations',
+    description:
+      'Odoo brings business apps together so teams can follow an order from the first customer enquiry through delivery and invoicing.',
+    icon: BsFillGearFill,
+    iconBg: 'bg-purple-100',
+    iconColor: 'text-purple-800',
+    features: [
+      'Customer relationships and sales quotations',
+      'Purchasing and inventory management',
+      'Invoicing and accounting',
+    ],
+  },
+  {
     category: 'Business Software Products',
     slug: 'hotel-management-system',
     path: '/products/hotel-management-system',

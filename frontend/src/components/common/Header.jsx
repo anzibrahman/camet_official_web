@@ -46,17 +46,13 @@ function Header() {
     letterSpacing: '0.14em',
   }
 
-  const tallyProductLinks = products.filter(
-    (item) => item.category === 'Tally Products'
-  )
-
-  const ownProductLinks = products.filter(
-    (item) => item.category === 'Business Software Products'
+  const productGroups = ['Odoo', 'Tally Products', 'Business Software Products'].map(
+    (title) => ({ title, items: products.filter((item) => item.category === title) })
   )
 
   const solutionLinks = solutions.filter((item) => item.slug !== 'all-solutions')
 
-  const allProductLinks = [...tallyProductLinks, ...ownProductLinks]
+  const allProductLinks = productGroups.flatMap((group) => group.items)
 
   const isActive = (path) => location.pathname === path
   const isDropdownActive = (items) =>
@@ -67,7 +63,7 @@ function Header() {
       return {
         title: 'Products',
         subtitle:
-          'Explore Tally products, subscriptions, deployment options, and CAMET software offerings.',
+          'Explore Odoo, Tally products, and CAMET business software.',
         icon: FaBoxOpen,
         iconBg: 'bg-slate-100',
         iconColor: 'text-slate-900',
@@ -337,33 +333,21 @@ function Header() {
                   <div className="col-span-8 max-h-[70vh] overflow-y-auto bg-white p-6">
                     {openDropdown === 'products' ? (
                       <div className="space-y-6">
-                        <div>
-                          <p
-                            className="mb-3 px-3 text-[10px] uppercase tracking-[0.18em] text-slate-500"
-                            style={headerFont}
-                          >
-                            Tally Products
-                          </p>
-                          <div className="grid grid-cols-2 gap-2">
-                            {tallyProductLinks.map((item) => (
-                              <MegaMenuItem key={item.path} item={item} />
-                            ))}
+                        {productGroups.map(({ title, items }) => (
+                          <div key={title}>
+                            <p
+                              className="mb-3 px-3 text-[10px] uppercase tracking-[0.18em] text-slate-500"
+                              style={headerFont}
+                            >
+                              {title}
+                            </p>
+                            <div className="grid grid-cols-2 gap-2">
+                              {items.map((item) => (
+                                <MegaMenuItem key={item.path} item={item} />
+                              ))}
+                            </div>
                           </div>
-                        </div>
-
-                        <div>
-                          <p
-                            className="mb-3 px-3 text-[10px] uppercase tracking-[0.18em] text-slate-500"
-                            style={headerFont}
-                          >
-                            Business Software Products
-                          </p>
-                          <div className="grid grid-cols-2 gap-2">
-                            {ownProductLinks.map((item) => (
-                              <MegaMenuItem key={item.path} item={item} />
-                            ))}
-                          </div>
-                        </div>
+                        ))}
                       </div>
                     ) : (
                       <div className="grid grid-cols-2 gap-2">
@@ -410,8 +394,9 @@ function Header() {
                 About
               </Link>
 
-              {renderMobileGroup('Tally Products', tallyProductLinks)}
-              {renderMobileGroup('Business Software Products', ownProductLinks)}
+              {productGroups.map(({ title, items }) => (
+                <div key={title}>{renderMobileGroup(title, items)}</div>
+              ))}
               {renderMobileGroup('Solutions', solutionLinks)}
 
               <Link

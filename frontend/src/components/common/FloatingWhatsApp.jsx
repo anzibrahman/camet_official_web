@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import { Phone, ChevronUp } from 'lucide-react'
 import { BsWhatsapp } from 'react-icons/bs'
+import { useLocation } from 'react-router-dom'
 
 function FloatingWhatsApp() {
+  const { pathname } = useLocation()
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -12,7 +14,7 @@ function FloatingWhatsApp() {
       initial={{ opacity: 0, x: 18 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="pointer-events-none fixed right-4 bottom-20 z-50 flex flex-col items-center gap-2 sm:right-6 sm:bottom-6"
+      className={`pointer-events-none fixed right-4 z-50 flex items-center gap-2 sm:right-6 ${pathname === '/' ? 'bottom-4 md:bottom-6 md:flex-col' : 'bottom-20 flex-col sm:bottom-6'}`}
     >
       <motion.a
         href="tel:9072632603"
