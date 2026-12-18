@@ -46,6 +46,8 @@ function Header() {
     letterSpacing: '0.14em',
   }
 
+  const menuPath = (item) => item.slug === 'odoo' ? 'https://www.odoo.com/' : item.path
+
   const productGroups = ['Odoo', 'Tally Products', 'Business Software Products'].map(
     (title) => ({ title, items: products.filter((item) => item.category === title) })
   )
@@ -89,7 +91,7 @@ function Header() {
 
     return (
       <Link
-        to={item.path}
+        to={menuPath(item)}
         className="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-slate-100"
       >
         <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${item.iconBg}`}>
@@ -126,7 +128,7 @@ function Header() {
         return (
           <Link
             key={item.path}
-            to={item.path}
+            to={menuPath(item)}
             onClick={() => setIsMenuOpen(false)}
             className="flex items-center gap-3 rounded-2xl px-4 py-3 text-slate-700 hover:bg-slate-50"
           >

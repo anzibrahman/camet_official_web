@@ -1,65 +1,45 @@
-import {
-  FaCloud,
-  FaTools,
-  FaHotel,
-  FaUtensils,
-} from "react-icons/fa";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+import { FaCloud, FaHotel, FaUtensils } from "react-icons/fa";
+import erpVansale from "@/assets/products/erp-vansale.png";
 import tally from "@/assets/products/tally.png";
 import bizAnalyst from "@/assets/products/biz-analyst.png";
 import labManagement from "@/assets/products/lab-management.png";
 
-const logos = [
-  { name: "Tally", image: tally, imageClass: "w-14" },
-  { name: "Cloud", icon: FaCloud, color: "text-[#3498db]" },
-  { name: "Biz Analyst", image: bizAnalyst, imageClass: "size-7 object-cover md:size-9" },
-  { name: "ERP Vansale", icon: FaTools, color: "text-[#e67e22]" },
-  { name: "Lab Management", image: labManagement, imageClass: "size-7 md:size-9" },
-  { name: "Hotel Management", icon: FaHotel, color: "text-[#e84393]" },
-  { name: "Restaurant Management", icon: FaUtensils, color: "text-[#f39c12]" },
+const products = [
+  { name: "Cloud", icon: FaCloud, color: "#3498db" },
+  { name: "Restaurant Management", icon: FaUtensils, color: "#f39c12" },
+  { name: "ERP Vansale", image: erpVansale, preserveColors: true },
+  { name: "Hotel Management", icon: FaHotel, color: "#e84393" },
+  { name: "Biz Analyst", image: bizAnalyst },
+  { name: "Tally", image: tally },
+  { name: "Lab Management", image: labManagement },
 ];
 
-function LogoStrip() {
+export default function LogoStrip() {
+  const reduced = useReducedMotion();
+
   return (
-    <section aria-label="Products" className="relative z-10 mt-1 mb-3 w-full px-3 py-3 sm:px-6 md:mt-2 md:mb-8 md:py-4 md:pr-20 lg:px-20">
-      <svg aria-hidden="true" width="0" height="0" className="absolute">
-        <defs>
-          <filter id="logo-cutout" colorInterpolationFilters="sRGB">
-            <feColorMatrix values="1 0 0 0 0
-                                   0 1 0 0 0
-                                   0 0 1 0 0
-                                   -1.2 -0.4 -0.4 0 1.9" />
-            <feComposite in2="SourceGraphic" operator="in" />
-          </filter>
-        </defs>
-      </svg>
-      <ul className="grid grid-cols-12 gap-y-4 md:grid-cols-7 md:gap-x-3">
-        {logos.map(({ name, image, imageClass, icon: Icon, color }) => (
-          <li
-            key={name}
-            className="col-span-4 flex flex-col items-center gap-1 max-md:[&:nth-child(-n+4)]:col-span-3 md:col-span-1 md:gap-2 text-center text-[11px] font-semibold leading-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] md:text-xs lg:text-sm"
-          >
-            <span className="flex h-7 items-center justify-center md:h-9">
-              {image ? (
-                <img
-                  src={image}
-                  alt=""
-                  className={imageClass}
-                  style={{
-                    filter: image === tally
-                      ? "url(#logo-cutout) brightness(0) invert(1)"
-                      : "url(#logo-cutout)",
-                  }}
-                />
-              ) : (
-                <Icon aria-hidden="true" className={`size-5 md:size-6 ${color}`} />
-              )}
-            </span>
-            <span className="text-balance">{name}</span>
-          </li>
+    <section aria-label="Products" className="relative z-10 overflow-hidden bg-[#e7e7e7] py-3">
+      <Motion.div
+        className="flex w-max min-w-full bg-inherit motion-reduce:w-full"
+        animate={{ x: reduced ? 0 : ["0%", "-50%"] }}
+        transition={{ duration: reduced ? 0 : 45, repeat: reduced ? 0 : Infinity, ease: "linear" }}
+      >
+        {(reduced ? [0] : [0, 1]).map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex min-w-[100vw] shrink-0 items-center justify-evenly motion-reduce:min-w-0 motion-reduce:flex-wrap">
+            {products.map((product) => (
+              <li key={product.name} className="flex items-center gap-3 whitespace-nowrap px-6 py-3 text-xs uppercase tracking-[0.22em] text-slate-600 md:px-8 md:text-[13px]">
+                {product.image ? (
+                  <img src={product.image} alt="" className={`h-8 w-auto max-w-20 object-contain ${product.preserveColors ? "" : "mix-blend-multiply"}`} />
+                ) : (
+                  <product.icon aria-hidden="true" size={30} color={product.color} />
+                )}
+                {product.name}
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </Motion.div>
     </section>
   );
 }
-
-export default LogoStrip;

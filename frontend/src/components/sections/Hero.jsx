@@ -7,7 +7,6 @@ import { RiFlowChart } from "react-icons/ri";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { getHeroBannerApi } from "../../services/heroApi";
 import heroImage from "../../assets/hero/heroImage.webp";
-import LogoStrip from "./LogoStrip";
 
 const headingFont = { fontFamily: "var(--font-heading)" };
 const stripFont = {
@@ -126,7 +125,6 @@ function Hero() {
             </div>
           </div>
         </div>
-        <LogoStrip />
       </section>
     </>
   );

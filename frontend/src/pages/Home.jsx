@@ -1,4 +1,5 @@
 import Hero from '../components/sections/Hero'
+import LogoStrip from '../components/sections/LogoStrip'
 import BannerSlider from '../components/sections/BannerSlider'
 import Services from '../components/sections/Services'
 import About from '../components/sections/About'
@@ -11,6 +12,7 @@ function Home() {
   return (
     <div>
       <Hero />
+      <LogoStrip />
       <About />
       {/* <BannerSlider /> */}
       <Services />
